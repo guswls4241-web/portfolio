@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김현진 — 건축 포트폴리오</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+KR:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="#">김현진<span>건축</span></a>
+  <nav class="tabs">
+    <button class="tab active" data-view="map">지도</button>
+    <button class="tab" data-view="index">도시</button>
+    <button class="tab" data-view="about">소개</button>
+  </nav>
+  <a class="pill" href="mailto:hello@example.com">연락하기</a>
+</header>
+
+<section id="view-map" class="view active">
+  <div id="map"></div>
+  <div class="hero">
+    <p class="eyebrow">건축 포트폴리오 · 2020—2026</p>
+    <h1>다섯 개의 사이트,<br><em>열 개의 도시</em></h1>
+    <p class="hint">사이트를 누르면 그 도시와, 비슷한 유형의 도시 두 곳을 함께 볼 수 있습니다.</p>
+  </div>
+  <aside class="panel" id="panel" aria-hidden="true">
+    <button class="close" id="panelClose" aria-label="닫기">✕</button>
+    <div id="panelContent"></div>
+  </aside>
+</section>
+
+<section id="view-index" class="view">
+  <div class="index-head">
+    <h1>도시</h1>
+    <p id="count"></p>
+  </div>
+  <div class="rows" id="grid"></div>
+</section>
+
+<section id="view-about" class="view">
+  <div class="about">
+    <p class="eyebrow">소개</p>
+    <h1>김현진은 장소의 맥락에서<br><em>건축을 시작합니다.</em></h1>
+    <p>여기에 자기소개를 작성하세요. 학력, 경력, 관심 분야, 수상 내역 등.</p>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="projects.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

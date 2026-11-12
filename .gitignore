@@ -1,0 +1,14 @@
+# 미리보기 서버 설정 (사이트에는 필요 없음)
+.claude/
+
+# Miro용 화면 캡처, 임시 파일
+projects/_ui/
+projects/_src/
+
+# GitHub Desktop에서 따로 만든 빈 저장소 폴더
+portfolio/
+
+# 시스템 파일
+Thumbs.db
+desktop.ini
+.DS_Store
