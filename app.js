@@ -216,7 +216,7 @@ SITES.forEach((s, i) => {
 function openMe() {
   document.querySelectorAll(".pin,.sub").forEach(e => e.classList.remove("on"));
   $("#panelContent").innerHTML = `
-    <div class="panel-img" ${img(ABOUT.image)}></div>
+    <a class="panel-img to-project" href="#about" id="toAbout" ${img(ABOUT.image)} aria-label="상세 소개 보기"><span>소개 자세히 보기 →</span></a>
     <div class="panel-body">
       <p class="eyebrow">소개 · ${ABOUT.hometown}</p>
       <h2>${ABOUT.name}</h2>
@@ -232,13 +232,20 @@ function openMe() {
     paddingTopLeft: [60, 100], paddingBottomRight: [wide ? 520 : 160, wide ? 160 : innerHeight * 0.7],
     maxZoom: 8.5, duration: 1.4
   });
+  // 메인 이미지 클릭 → 소개 탭(상세 소개)
+  $("#toAbout").onclick = (e) => { e.preventDefault(); close(); switchView("about"); };
 }
-L.marker(ABOUT.pin, { zIndexOffset: 900, icon: L.divIcon({
+// 별 기호와 '나, 김현진' 글자 모두 마우스 · 클릭 인식 (hover 0.6초 또는 클릭 → 팝업 + 확대)
+const mePin = L.marker(ABOUT.pin, { zIndexOffset: 900, icon: L.divIcon({
   className: "", iconSize: [18, 18], iconAnchor: [9, 9],
   html: `<div class="me-pin"><i>✳</i><span class="pin-label main">나, ${ABOUT.name}</span></div>`
-}) }).addTo(map).on("mouseover", function () { this._t = setTimeout(openMe, HOLD); })
-  .on("mouseout", function () { clearTimeout(this._t); })
-  .on("click", function () { clearTimeout(this._t); openMe(); });
+}) }).addTo(map);
+holdable(mePin, openMe, openMe);
+
+// 소개 탭: ABOUT 데이터로 채움
+$("#aboutDetail").innerHTML = `
+  <dl class="about-facts">${facts(ABOUT.facts)}</dl>`;
+$("#aboutLead").textContent = ABOUT.desc;
 
 $("#count").textContent = `사이트 ${SITES.length}곳 · 비슷한 도시 ${SITES.length * 2}곳`;
 

@@ -129,7 +129,12 @@ em{font-family:"Noto Serif KR",serif;font-style:normal;font-weight:400;color:#5b
 .me-pin i{display:grid;place-items:center;width:18px;height:18px;font-style:normal;font-size:16px;
   color:var(--fg);transition:transform .4s var(--ease)}
 .me-pin:hover i{transform:rotate(45deg) scale(1.2)}
-.me-pin .pin-label{left:24px;font-weight:500}
+.me-pin .pin-label{left:24px;font-weight:500;pointer-events:auto;cursor:pointer;padding:4px 6px 4px 0}
+.me-pin:hover .pin-label{text-decoration:underline}
+#aboutLead{color:var(--mute);line-height:1.8;max-width:560px}
+.about-facts{margin-top:40px;max-width:560px;border-top:1px solid var(--line)}
+.about-facts div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.about-facts dt{color:var(--mute)}
 .rpin{position:relative}
 .rpin{cursor:pointer}
 .rpin i{display:block;width:7px;height:7px;border-radius:50%;background:var(--bg);border:1.5px solid #5b564c;transition:.2s var(--ease)}
