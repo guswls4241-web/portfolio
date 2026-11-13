@@ -74,7 +74,14 @@ em{font-family:"Noto Serif KR",serif;font-style:normal;font-weight:400;color:#5b
   box-shadow:0 20px 60px rgba(60,50,30,.12);
   overflow:auto;transform:translateX(calc(100% + 32px));transition:transform .5s var(--ease)}
 .panel.open{transform:none}
-.panel-img{aspect-ratio:4/3;background:#e6e0d3 center/cover}
+.panel-img{display:block;aspect-ratio:4/3;background:#e6e0d3 center/cover}
+.panel-img.to-project{position:relative;cursor:pointer;overflow:hidden}
+.panel-img.to-project::after{content:"";position:absolute;inset:0;background:rgba(28,27,25,0);transition:background .3s var(--ease)}
+.panel-img.to-project span{position:absolute;left:16px;bottom:16px;z-index:1;padding:8px 14px;border-radius:999px;
+  background:rgba(250,248,243,.92);font-size:13px;font-weight:600;opacity:0;transform:translateY(6px);transition:.3s var(--ease)}
+.panel-img.to-project:hover::after{background:rgba(28,27,25,.18)}
+.panel-img.to-project:hover span{opacity:1;transform:none}
+@media (hover:none){.panel-img.to-project span{opacity:1;transform:none}}
 .panel-body{padding:24px}
 .panel h2{font-size:28px;letter-spacing:-.03em;font-weight:600;margin:8px 0 12px}
 .panel p{line-height:1.7;color:#4a463e;font-size:15px}

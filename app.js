@@ -77,10 +77,8 @@ function holdable(marker, onHold, onClick) {
   marker.on("click", (e) => { clearTimeout(t); onClick(e); });
   return marker;
 }
-function goSite(s) {
-  const url = pageOf(s);
-  url && canHover ? (location.href = url) : open(s);
-}
+// 핀 클릭 → 팝업(확대). 상세 페이지는 팝업의 메인 이미지나 '자세히 보기'로 이동
+function goSite(s) { open(s); }
 
 function open(s) {
   const i = SITES.indexOf(s);
@@ -89,7 +87,9 @@ function open(s) {
   el?.querySelector(".pin").classList.add("on");
 
   $("#panelContent").innerHTML = `
-    <div class="panel-img" ${img(s.image)}></div>
+    ${pageOf(s)
+      ? `<a class="panel-img to-project" href="${pageOf(s)}" ${img(s.image)} aria-label="${s.project.title} 상세 보기"><span>프로젝트 보기 →</span></a>`
+      : `<div class="panel-img" ${img(s.image)}></div>`}
     <div class="panel-body">
       <p class="eyebrow">사이트 ${num(i)} · ${s.region}</p>
       <h2>${s.name}</h2>
