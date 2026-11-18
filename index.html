@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="text-scale" content="scale">
 <title>김현진 — 건축 포트폴리오</title>
+<meta name="description" content="건축학도 김현진의 포트폴리오. 직접 설계한 다섯 개의 사이트와, 각 사이트와 비슷한 유형의 도시 열 곳을 지도 위에서 함께 봅니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="김현진 — 건축 포트폴리오">
+<meta property="og:description" content="다섯 개의 사이트, 열 개의 도시. 도시를 읽고 건축을 시작합니다.">
+<meta property="og:image" content="projects/dogye/render-street.jpg">
+<meta name="theme-color" content="#f3efe6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+KR:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
@@ -11,6 +18,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
 
 <header class="nav">
   <a class="logo" href="#">김현진<span>건축</span></a>
@@ -22,6 +30,7 @@
   <a class="pill" href="mailto:hello@example.com">연락하기</a>
 </header>
 
+<main id="content" tabindex="-1">
 <section id="view-map" class="view active">
   <div id="map"></div>
   <div class="hero">
@@ -38,9 +47,11 @@
 <section id="view-index" class="view">
   <div class="index-head">
     <h1>도시</h1>
-    <p id="count"></p>
   </div>
   <div class="rows" id="grid"></div>
+  <footer class="credits">
+    <details><summary>비슷한 도시 사진 출처 · Wikimedia Commons 외</summary><p id="creditList"></p></details>
+  </footer>
 </section>
 
 <section id="view-about" class="view">
@@ -51,10 +62,11 @@
     <div id="aboutDetail"></div>
   </div>
 </section>
+</main>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
-<script src="projects.js"></script>
-<script src="app.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" defer></script>
+<script src="projects.js" defer></script>
+<script src="app.js" defer></script>
 </body>
 </html>

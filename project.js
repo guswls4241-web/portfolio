@@ -9,23 +9,42 @@ if (!s || !s.detail) {
 } else {
   const d = s.detail;
   document.title = `${d.subtitle} — 김현진`;
+  document.querySelector('meta[name="description"]').content = d.synopsis;
+  [["og:title", document.title], ["og:description", d.synopsis], ["og:image", d.hero[0] || s.image]].forEach(([p, c]) => {
+    if (!c) return;
+    const m = document.createElement("meta"); m.setAttribute("property", p); m.content = c; document.head.append(m);
+  });
+  // 갤러리: 대표 이미지 + 각 섹션 · 노드 이미지를 한곳에 모음 (패널 원본 제외)
+  const seen = new Set();
+  const gallery = [
+    ...d.hero.map(src => ({ src, cap: "대표 이미지" })),
+    ...d.sections.flatMap(sec => sec.images.map(src => ({ src, cap: sec.title }))),
+    ...(d.featured || []).map(f => ({ src: f.src, cap: f.cap })),
+    ...(d.nodes || []).map(n => ({ src: n.src, cap: n.cap }))
+  ].filter(g => g.src && !seen.has(g.src) && seen.add(g.src));
+  if (!gallery.length && s.image) gallery.push({ src: s.image, cap: "대표 이미지" });
+  const cat = s.category;
   root.innerHTML = `
     <section class="p-head">
-      <p class="eyebrow">${[d.no, `${s.name}, ${s.region}`].filter(Boolean).join(" · ")}</p>
       <h1>${d.subtitle}</h1>
       <p class="p-sub">${d.title}</p>
+      ${cat ? `<div class="tags"><span class="tag scale">${cat.scale}</span>${cat.type.map(t => `<span class="tag">${t}</span>`).join("")}</div>` : ""}
       <div class="p-meta">
         <div class="p-desc"><h4>Synopsis</h4><p>${d.synopsis}</p></div>
-        <dl>${Object.entries(d.info).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
+        <dl>${Object.entries(d.info || {}).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
       </div>
     </section>
 
-    <section class="p-hero">${d.hero.map((h, i) => pic(h, "", i ? "side" : "main")).join("")}</section>
+    ${gallery.length ? `<section class="p-gallery">
+      <figure class="g-main"><img id="gMain" src="${gallery[0].src}" alt="${gallery[0].cap}" fetchpriority="high"></figure>
+      <div class="g-side">
+        <div class="g-thumbs">${gallery.map((g, i) => `<button class="g-thumb" data-i="${i}" aria-label="${i + 1}번 이미지${g.cap ? ` · ${g.cap}` : ""}" aria-current="${!i}"><img src="${g.src}" alt="" loading="lazy"></button>`).join("")}</div>      </div>
+    </section>` : ""}
 
     ${d.sections.map(sec => `
       <section class="p-sec ${sec.title ? "" : "cont"}">
         <div class="p-sec-txt">${sec.title ? `<h4>${sec.title}</h4>` : ""}<p>${sec.text}</p></div>
-        <div class="p-sec-img n${sec.images.length}">${sec.images.map(src => pic(src)).join("")}</div>
+        <div class="p-sec-img n${sec.images.length}${sec.layout && sec.layout !== "auto" ? ` lay-${sec.layout}` : ""}">${sec.images.map(src => pic(src)).join("")}</div>
       </section>`).join("")}
 
     ${d.nodes ? `<section class="p-sec nodes">
@@ -35,8 +54,8 @@ if (!s || !s.detail) {
     </section>` : ""}
 
     <section class="p-sec">
-      <div class="p-sec-txt"><h4>Panels</h4><p>제출 패널 원본.${d.pdf ? ` <a href="${d.pdf}" target="_blank">PDF 열기 ↗</a>` : ""}</p></div>
-      <div class="p-panels">${d.panels.map(p => pic(p)).join("")}</div>
+      <div class="p-sec-txt"><h4>Panels</h4>${d.pdf ? `<p><a href="${d.pdf}" target="_blank">PDF 열기 ↗</a></p>` : ""}</div>
+      <div class="p-panels">${(d.panels || []).map(p => pic(p)).join("")}</div>
     </section>
 
     <nav class="p-foot">
@@ -44,14 +63,31 @@ if (!s || !s.detail) {
       <span>비슷한 유형의 도시 · ${s.related.map(r => r.name).join(", ")}</span>
     </nav>`;
 
-  // 이미지 크게 보기
+  // 갤러리: 썸네일 클릭 → 메인 교체, 슬라이더로 썸네일 크기 조절, ← → 키로 넘기기
+  let cur = 0;
+  const show = (i) => {
+    if (!gallery.length) return;
+    cur = (i + gallery.length) % gallery.length;
+    document.getElementById("gMain").src = gallery[cur].src;
+    document.getElementById("gMain").alt = gallery[cur].cap;
+    document.querySelectorAll(".g-thumb").forEach(b => b.setAttribute("aria-current", +b.dataset.i === cur));
+    document.querySelector('.g-thumb[aria-current="true"]')?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  };
+  document.querySelectorAll(".g-thumb").forEach(b => b.onclick = () => show(+b.dataset.i));
   const lb = document.getElementById("lightbox");
+  document.addEventListener("keydown", e => {
+    if (lb.open || e.target.closest("input, textarea")) return;
+    if (e.key === "ArrowRight") show(cur + 1);
+    if (e.key === "ArrowLeft") show(cur - 1);
+  });
+
+  // 이미지 크게 보기 — 네이티브 <dialog>: Esc · 뒤로가기 · 포커스 복귀는 브라우저가 처리
   root.addEventListener("click", e => {
     const img = e.target.closest("figure img");
     if (!img) return;
     lb.querySelector("img").src = img.src;
-    lb.hidden = false;
+    lb.querySelector("img").alt = img.alt;
+    lb.showModal();
   });
-  lb.onclick = () => (lb.hidden = true);
-  document.addEventListener("keydown", e => e.key === "Escape" && (lb.hidden = true));
+  lb.addEventListener("click", e => e.target.closest(".close") || lb.close());   // 아무 곳이나 누르면 닫힘 (closedby 미지원 브라우저 대비)
 }

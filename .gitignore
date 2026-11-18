@@ -8,6 +8,9 @@ projects/_src/
 # GitHub Desktop에서 따로 만든 빈 저장소 폴더
 portfolio/
 
+# 관리자 페이지 저장 시 자동 백업
+.backup/
+
 # 시스템 파일
 Thumbs.db
 desktop.ini

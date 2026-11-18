@@ -3,13 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="text-scale" content="scale">
 <title>프로젝트 — 김현진</title>
+<meta name="description" content="김현진 건축 포트폴리오 — 프로젝트 상세">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#f3efe6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+KR:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="project-page">
+<a class="skip" href="#project">본문으로 건너뛰기</a>
 
 <header class="nav solid">
   <a class="logo" href="index.html">김현진<span>건축</span></a>
@@ -21,11 +26,14 @@
   <a class="pill" href="index.html">← 지도로</a>
 </header>
 
-<main id="project"></main>
+<main id="project" tabindex="-1"></main>
 
-<div class="lightbox" id="lightbox" hidden><img alt=""></div>
+<dialog class="lightbox" id="lightbox" closedby="any" aria-label="이미지 크게 보기">
+  <button class="close" command="close" commandfor="lightbox" aria-label="닫기">✕</button>
+  <img alt="">
+</dialog>
 
-<script src="projects.js"></script>
-<script src="project.js"></script>
+<script src="projects.js" defer></script>
+<script src="project.js" defer></script>
 </body>
 </html>
