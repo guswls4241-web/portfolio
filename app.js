@@ -252,12 +252,11 @@ function openMe() {
   $("#panelContent").innerHTML = `
     <a class="panel-img to-project" href="#about" id="toAbout" ${img(ABOUT.image)} aria-label="상세 소개 보기"><span>소개 자세히 보기 →</span></a>
     <div class="panel-body">
-      <p class="eyebrow">소개 · ${ABOUT.hometown}</p>
-      <h2>${ABOUT.name}</h2>
-      <p class="type">${ABOUT.tagline}</p>
-      <p>${ABOUT.desc}</p>
+      <p class="eyebrow">소개 · ${ABOUT.name}</p>
+      <h2>${ABOUT.tagline}</h2>
       <dl>${facts(ABOUT.facts)}</dl>
-    </div>`;
+    </div>
+    <div class="panel-cta"><a href="#about" class="to-about">소개 보기 <span aria-hidden="true">→</span></a></div>`;
   panel.scrollTop = 0;
   panel.classList.add("open");
   panel.setAttribute("aria-hidden", "false");
@@ -267,7 +266,9 @@ function openMe() {
     maxZoom: 8.5, duration: 1.4
   });
   // 메인 이미지 클릭 → 소개 탭(상세 소개)
-  $("#toAbout").onclick = (e) => { e.preventDefault(); close(); switchView("about"); };
+  // 메인 이미지 또는 하단 '소개 보기' 버튼 → 소개 탭(상세 소개)
+  document.querySelectorAll("#toAbout, #panelContent .to-about").forEach(a =>
+    a.onclick = (e) => { e.preventDefault(); close(); switchView("about"); });
 }
 // 별 기호와 '나, 김현진' 글자 모두 마우스 · 클릭 인식 (hover 0.6초 또는 클릭 → 팝업 + 확대)
 const mePin = L.marker(ABOUT.pin, { zIndexOffset: 900, icon: L.divIcon({
@@ -280,6 +281,13 @@ holdable(mePin, openMe, openMe);
 $("#aboutDetail").innerHTML = `
   <dl class="about-facts">${facts(ABOUT.facts)}</dl>`;
 $("#aboutLead").textContent = ABOUT.desc;
+// 제목 = 한줄소개(관리자 페이지에서 바꾸면 같이 바뀜). 마지막 단어만 세리프 강조
+$("#aboutEyebrow").textContent = `소개 · ${ABOUT.name}`;
+{
+  const t = (ABOUT.tagline || ABOUT.name).trim(), k = t.lastIndexOf(" ");
+  const esc = (x) => x.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+  $("#aboutTitle").innerHTML = k > 0 ? `${esc(t.slice(0, k))}<br><em>${esc(t.slice(k + 1))}</em>` : esc(t);
+}
 
 $("#creditList").textContent = SITES.flatMap(s => s.related.filter(r => r.credit).map(r => `${r.name} — ${r.credit.replace(/^사진: /, "").replace(/ · Wikimedia Commons$/, "")}`)).join("  ·  ");
 

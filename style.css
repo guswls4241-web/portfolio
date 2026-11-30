@@ -145,7 +145,7 @@ em{font-family:"Noto Serif KR",serif;font-style:normal;font-weight:400;color:#5b
 .me-pin:hover i{transform:rotate(45deg) scale(1.2)}
 .me-pin .pin-label{left:24px;font-weight:500;pointer-events:auto;cursor:pointer;padding:4px 6px 4px 0}
 .me-pin:hover .pin-label{text-decoration:underline}
-#aboutLead{color:var(--mute);line-height:1.8;max-width:560px}
+#aboutLead{color:var(--mute);line-height:1.8;max-width:560px;white-space:pre-line}
 .about-facts{margin-top:40px;max-width:560px;border-top:1px solid var(--line)}
 .about-facts div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
 .about-facts dt{color:var(--mute)}
