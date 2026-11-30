@@ -34,9 +34,14 @@ em{font-family:"Noto Serif KR",serif;font-style:normal;font-weight:400;color:#5b
 /* 지도 */
 #view-map{position:relative;height:100vh;overflow:hidden}
 /* 지도는 항상 배경에 깔림: 도시 · 소개 탭에서는 희미하게 남아 연결감 유지 */
-#view-map{display:block;position:fixed;inset:0;height:auto;z-index:0;transition:opacity .6s var(--ease),filter .6s var(--ease)}
+#view-map{display:block;position:fixed;inset:0;height:auto;z-index:0;transition:opacity .5s var(--ease);
+  will-change:opacity;transform:translateZ(0);contain:strict}
 .view:not(#view-map){position:relative;z-index:1}
-body:not([data-view="map"]) #view-map{opacity:.22;filter:grayscale(1);pointer-events:none}
+/* 배경일 때: 투명도만 낮춤(필터 없음 → 스크롤이 가벼움) */
+body:not([data-view="map"]) #view-map{opacity:.2;pointer-events:none}
+/* 배경 위에서 흐림 효과(blur)를 쓰면 스크롤마다 지도 전체를 다시 그려 느려짐 → 단색 배경으로 */
+body:not([data-view="map"]) .tabs,
+body:not([data-view="map"]) .pill{backdrop-filter:none}
 body:not([data-view="map"]) #view-map .hero,
 body:not([data-view="map"]) #view-map .panel,
 body:not([data-view="map"]) .leaflet-control-container{opacity:0;visibility:hidden}
