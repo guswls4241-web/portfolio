@@ -155,7 +155,7 @@ function openRel(s, j) {
   panel.scrollTop = 0;
   panel.classList.add("open");
   panel.setAttribute("aria-hidden", "false");
-  const p = hasPos(r) ? [r.lat, r.lng] : at(s), wide = innerWidth > 640;
+  const p = hasPos(r) ? (r.pin || [r.lat, r.lng]) : at(s), wide = innerWidth > 640;
   fly([p, p], {
     paddingTopLeft: [60, 100], paddingBottomRight: [wide ? 520 : 160, wide ? 160 : innerHeight * 0.7],
     maxZoom: 8.5, duration: 1.4
@@ -184,7 +184,8 @@ SITES.forEach((s, i) => {
   relMarkers[s.id] = {};
   s.related.forEach((r, j) => {
     if (!hasPos(r)) return;
-    relMarkers[s.id][j] = L.marker([r.lat, r.lng], { zIndexOffset: 500, icon: L.divIcon({
+    // r.pin: 글자가 겹칠 때 쓰는 '지도 표시용' 위치 (실제 좌표 lat/lng는 그대로)
+    relMarkers[s.id][j] = L.marker(r.pin || [r.lat, r.lng], { zIndexOffset: 500, icon: L.divIcon({
       className: "", iconSize: [7, 7], iconAnchor: [3.5, 3.5],
       html: `<div class="rpin"><i></i><button class="sub" data-j="${j}">${r.name}</button></div>`
     }) }).addTo(map);
