@@ -282,15 +282,11 @@ holdable(mePin, openMe, openMe);
 $("#aboutDetail").innerHTML = `
   <dl class="about-facts">${facts(ABOUT.facts)}</dl>`;
 $("#aboutLead").textContent = ABOUT.desc;
-// 제목 = 한줄소개(관리자 페이지에서 바꾸면 같이 바뀜). 마지막 단어만 세리프 강조
+// 제목 = 한줄소개(관리자 페이지에서 바꾸면 같이 바뀜). 표지처럼 세리프체 한 줄
 $("#aboutEyebrow").textContent = `소개 · ${ABOUT.name}`;
+$("#aboutTitle").textContent = (ABOUT.tagline || ABOUT.name).trim();
 if (ABOUT.image) $("#aboutPhoto").style.backgroundImage = `url('${ABOUT.image}')`;
 else $("#aboutPhoto").remove();
-{
-  const t = (ABOUT.tagline || ABOUT.name).trim(), k = t.lastIndexOf(" ");
-  const esc = (x) => x.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
-  $("#aboutTitle").innerHTML = k > 0 ? `${esc(t.slice(0, k))}<br><em>${esc(t.slice(k + 1))}</em>` : esc(t);
-}
 
 $("#creditList").textContent = SITES.flatMap(s => s.related.filter(r => r.credit).map(r => `${r.name} — ${r.credit.replace(/^사진: /, "").replace(/ · Wikimedia Commons$/, "")}`)).join("  ·  ");
 
