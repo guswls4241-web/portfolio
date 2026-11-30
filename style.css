@@ -293,6 +293,9 @@ em{font-family:"Noto Serif KR",serif;font-style:normal;font-weight:400;color:#5b
 #project figure img{width:100%;display:block;border-radius:12px;background:#e6e0d3}
 #project figcaption{font-size:12px;color:var(--mute);margin-top:8px;line-height:1.5}
 .p-head{padding:72px 0 56px}
+.p-kicker{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 16px;font-size:13px;color:var(--mute)}
+.p-kicker span+span::before{content:"·";margin-right:10px;color:var(--dot)}
+.p-kicker .p-badge{color:var(--fg);font-weight:600}
 .p-head h1{font-size:clamp(32px,4.4vw,64px);letter-spacing:-.04em;font-weight:600;line-height:1.1;margin:0 0 12px}
 .p-sub{font-size:clamp(16px,1.6vw,20px);color:#4a463e;letter-spacing:-.02em}
 .p-meta{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}

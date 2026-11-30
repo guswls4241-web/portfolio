@@ -43,8 +43,17 @@ if (!s || !s.detail) {
   ].filter(g => g.src && !seen.has(g.src) && seen.add(g.src));
   if (!gallery.length && s.image) gallery.push({ src: s.image, cap: "대표 이미지" });
   const cat = s.category;
+  // 몇 학년 몇 학기 / 공모전 — project.year("2024 / 3학년 2학기")와 detail.no(과목 · 공모전 이름)에서
+  const [yr, when] = String(s.project?.year || "").split("/").map(t => t.trim());
+  const isComp = /공모전/.test(when || "") || /공모전/.test(d.no || "");
+  const course = (d.no || "").match(/건축설계\s*\(\d+\)/)?.[0];
+  const detailName = isComp ? (d.no || "").replace(/^\d{4}\s*/, "") : course;
+  const kicker = (when || yr) ? `<p class="p-kicker">
+      <span class="p-badge${isComp ? " comp" : ""}">${when || yr}</span>${[when ? yr : "", detailName].filter(Boolean).map(t => `<span>${t}</span>`).join("")}
+    </p>` : "";
   root.innerHTML = `
     <section class="p-head">
+      ${kicker}
       <h1>${d.subtitle}</h1>
       <p class="p-sub">${d.title}</p>
       ${cat ? `<div class="tags"><span class="tag scale">${cat.scale}</span>${cat.type.map(t => `<span class="tag">${t}</span>`).join("")}</div>` : ""}
