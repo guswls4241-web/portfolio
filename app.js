@@ -283,6 +283,8 @@ $("#aboutDetail").innerHTML = `
 $("#aboutLead").textContent = ABOUT.desc;
 // 제목 = 한줄소개(관리자 페이지에서 바꾸면 같이 바뀜). 마지막 단어만 세리프 강조
 $("#aboutEyebrow").textContent = `소개 · ${ABOUT.name}`;
+if (ABOUT.image) $("#aboutPhoto").style.backgroundImage = `url('${ABOUT.image}')`;
+else $("#aboutPhoto").remove();
 {
   const t = (ABOUT.tagline || ABOUT.name).trim(), k = t.lastIndexOf(" ");
   const esc = (x) => x.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));

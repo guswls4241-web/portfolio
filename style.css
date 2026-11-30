@@ -253,9 +253,24 @@ em{font-family:"Noto Serif KR",serif;font-style:normal;font-weight:400;color:#5b
 .index-head p{color:var(--mute)}
 
 /* 소개 */
-.about{padding:160px 24px;max-width:900px}
-.about h1{font-size:clamp(32px,5vw,60px);letter-spacing:-.04em;font-weight:600;line-height:1.15;margin:16px 0 28px}
-.about p:last-child{color:var(--mute);line-height:1.8;max-width:560px}
+/* 소개: 한 화면에 모두 (스크롤 없음) — 왼쪽 사진 · 제목 · 정보, 오른쪽 본문 */
+#view-about.active{height:100vh;height:100dvh;overflow:hidden}
+.about{height:100%;max-width:1280px;margin:0 auto;padding:96px 48px 40px;
+  display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:center}
+.about-side{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:32px;align-items:end;min-height:0}
+.about-photo{aspect-ratio:3/4;border-radius:16px;background:#e6e0d3 center/cover}
+.about h1{font-size:clamp(30px,3.6vw,52px);letter-spacing:-.04em;font-weight:600;line-height:1.12;margin:10px 0 0}
+.about .about-facts{margin-top:28px}
+.about .about-facts div{padding:9px 0;font-size:14px;gap:16px}
+.about .about-facts dd{text-align:right}
+.about #aboutLead{max-width:none;margin:0;font-size:clamp(14px,1.05vw,16px);line-height:1.85;color:#4a463e;
+  max-height:100%;overflow:auto;padding-right:8px}
+@media (max-width:1000px){
+  #view-about.active{height:auto;overflow:visible}
+  .about{height:auto;grid-template-columns:1fr;gap:40px;padding:96px 24px 48px}
+  .about #aboutLead{max-height:none;overflow:visible}
+}
+@media (max-width:560px){.about-side{grid-template-columns:120px 1fr;gap:20px}}
 
 /* ── 프로젝트 상세 페이지 ── */
 .project-page{background:var(--bg)}
