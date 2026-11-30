@@ -40,7 +40,7 @@ em{font-family:"Noto Serif KR",serif;font-style:normal;font-weight:400;color:#5b
 .leaflet-control-zoom a{background:var(--card)!important;color:var(--fg)!important;border-color:var(--line)!important}
 
 .hero{position:absolute;left:32px;top:50%;transform:translateY(-50%);z-index:500;pointer-events:none;max-width:460px}
-.hero h1{font-size:clamp(34px,4.6vw,64px);line-height:1.12;letter-spacing:-.04em;font-weight:600;margin:14px 0 18px}
+.hero h1{font-family:"Noto Serif KR",serif;font-size:clamp(26px,2.8vw,40px);line-height:1.25;letter-spacing:-.03em;font-weight:500;margin:12px 0 16px}
 .hint{font-size:14px;color:var(--mute)}
 
 /* 핀 */
@@ -282,8 +282,8 @@ em{font-family:"Noto Serif KR",serif;font-style:normal;font-weight:400;color:#5b
 #project figure img{width:100%;display:block;border-radius:12px;background:#e6e0d3}
 #project figcaption{font-size:12px;color:var(--mute);margin-top:8px;line-height:1.5}
 .p-head{padding:72px 0 56px}
-.p-head h1{font-size:clamp(48px,8vw,120px);letter-spacing:-.05em;font-weight:600;line-height:1;margin:0 0 14px}
-.p-sub{font-size:clamp(18px,2vw,24px);color:#4a463e;letter-spacing:-.02em}
+.p-head h1{font-size:clamp(32px,4.4vw,64px);letter-spacing:-.04em;font-weight:600;line-height:1.1;margin:0 0 12px}
+.p-sub{font-size:clamp(16px,1.6vw,20px);color:#4a463e;letter-spacing:-.02em}
 .p-meta{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
 .p-desc p{font-size:16px;line-height:1.8;color:#3a372f;max-width:640px}
 .p-meta dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
@@ -351,7 +351,7 @@ em{font-family:"Noto Serif KR",serif;font-style:normal;font-weight:400;color:#5b
 
 @media (max-width:900px){
   .hero{top:96px;transform:none;left:16px}
-  .hero h1{font-size:32px}
+  .hero h1{font-size:24px}
   .hint{display:none}
 }
 @media (max-width:640px){
