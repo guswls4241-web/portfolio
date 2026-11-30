@@ -19,7 +19,7 @@ em{font-family:"Noto Serif KR",serif;font-style:normal;font-weight:400;color:#5b
 .logo span{font-size:11px;color:var(--mute);margin-left:6px;font-weight:400}
 .tabs{display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(250,248,243,.85);
   border:1px solid var(--line);backdrop-filter:blur(12px)}
-.tab{min-height:44px;padding:8px 18px;border-radius:999px;font-size:14px;color:var(--mute);transition:.25s var(--ease)}
+.tab{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;border-radius:999px;font-size:14px;color:var(--mute);transition:.25s var(--ease)}
 .tab:hover{color:var(--fg)}
 .tab.active{background:var(--fg);color:var(--bg)}
 .pill{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;border-radius:999px;border:1px solid var(--line);font-size:14px;
@@ -276,6 +276,17 @@ em{font-family:"Noto Serif KR",serif;font-style:normal;font-weight:400;color:#5b
 .project-page{background:var(--bg)}
 .nav.solid{position:sticky;top:0;inset:auto;padding:16px;background:rgba(243,239,230,.88);backdrop-filter:blur(12px)}
 .nav.solid .tab{text-decoration:none}
+/* 상세 페이지: 아래로 내리면 숨고, 위로 올리면 위에서 내려옴 */
+/* 띠(배경) 없이 버튼만 떠 있음 — 버튼 사이로 본문이 보임 */
+.nav.solid{position:fixed;top:0;left:0;right:0;background:none;backdrop-filter:none;pointer-events:none;
+  transition:transform .35s var(--ease)}
+.nav.solid>*{pointer-events:auto}
+.nav.solid .logo{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;
+  background:rgba(250,248,243,.92);border:1px solid var(--line)}
+.project-page{padding-top:80px}
+.nav.solid.hide{transform:translateY(-120%)}
+.nav.solid.float .logo,.nav.solid.float .tabs,.nav.solid.float .pill{box-shadow:0 4px 16px rgba(60,50,30,.12)}
+@media (prefers-reduced-motion:reduce){.nav.solid{transition:none}}
 #project{padding:0 24px 80px;max-width:1440px;margin:0 auto}
 #project h4{font-size:13px;font-weight:600;margin-bottom:12px}
 #project figure{margin:0;cursor:zoom-in}

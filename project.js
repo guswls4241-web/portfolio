@@ -1,3 +1,22 @@
+// 상단 메뉴: 아래로 스크롤하면 숨기고, 위로 올리면 다시 나타남
+{
+  const nav = document.querySelector(".nav.solid");
+  let lastY = scrollY, ticking = false;
+  addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const y = scrollY, dy = y - lastY;
+      if (y < 80) nav.classList.remove("hide", "float");          // 맨 위 근처: 항상 보임
+      else if (dy > 6) nav.classList.add("hide");                  // 내려가는 중
+      else if (dy < -6) nav.classList.remove("hide"), nav.classList.add("float"); // 올라가는 중
+      if (Math.abs(dy) > 6 || y < 80) lastY = y;
+      ticking = false;
+    });
+  }, { passive: true });
+  nav.addEventListener("focusin", () => nav.classList.remove("hide")); // 키보드 이동 시에도 보이게
+}
+
 const id = new URLSearchParams(location.search).get("id");
 const s = SITES.find(x => x.id === id);
 const root = document.getElementById("project");
