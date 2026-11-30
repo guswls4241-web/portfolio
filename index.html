@@ -27,7 +27,7 @@
     <button class="tab" data-view="index">도시</button>
     <button class="tab" data-view="about">소개</button>
   </nav>
-  <a class="pill" href="mailto:hello@example.com">연락하기</a>
+  <button class="pill" id="contactOpen" aria-haspopup="dialog" aria-controls="contact">연락하기</button>
 </header>
 
 <main id="content" tabindex="-1">
@@ -68,6 +68,12 @@
   </div>
 </section>
 </main>
+
+<!-- 연락하기 카드 (내용은 projects.js의 about.contact · 관리자 페이지 '소개'에서 수정) -->
+<dialog class="contact-card" id="contact" closedby="any" aria-labelledby="contactTitle">
+  <button class="close" id="contactClose" aria-label="닫기">✕</button>
+  <div id="contactBody"></div>
+</dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" defer></script>

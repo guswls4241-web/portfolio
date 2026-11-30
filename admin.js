@@ -288,7 +288,17 @@ function renderAbout() {
       ${imgOne("사진", "image", "about")}
       ${field("지도 핀 위도", "pin.0", { type: "number" })}
       ${field("지도 핀 경도", "pin.1", { type: "number" })}
-    </div></section>`;
+    </div></section>
+    <section class="panel">
+      <h2>연락하기 카드</h2>
+      <p class="hint">상단 '연락하기' 버튼을 누르면 뜨는 카드입니다. 비워 둔 칸은 카드에 나오지 않습니다.</p>
+      <div class="grid">
+        ${field("소개 멘트", "contact.message", { type: "textarea", rows: 3, wide: true })}
+        ${field("메일", "contact.email", { ph: "예: name@naver.com" })}
+        ${field("인스타그램", "contact.instagram", { ph: "예: @kimhyunjin.arch", hint: "@아이디만 써도 됩니다" })}
+        ${field("전화번호", "contact.phone", { ph: "예: 010-1234-5678", hint: "공개 사이트에 그대로 보입니다" })}
+      </div>
+    </section>`;
 }
 
 // ── 입력 반영 ────────────────────────────────

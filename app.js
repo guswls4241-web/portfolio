@@ -285,6 +285,39 @@ $("#aboutLead").textContent = ABOUT.desc;
 // 제목 = 한줄소개(관리자 페이지에서 바꾸면 같이 바뀜). 표지처럼 세리프체 한 줄
 $("#aboutEyebrow").textContent = `소개 · ${ABOUT.name}`;
 $("#aboutTitle").textContent = (ABOUT.tagline || ABOUT.name).trim();
+
+// ── 연락하기 카드 ─────────────────────────────────
+{
+  const c = ABOUT.contact || {};
+  const esc = (x) => String(x).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+  const ig = (c.instagram || "").trim().replace(/^https?:\/\/(www\.)?instagram\.com\//, "").replace(/^@/, "").replace(/\/$/, "");
+  const tel = (c.phone || "").replace(/[^\d+]/g, "");
+  const rows = [
+    c.email && { k: "메일", v: c.email, href: `mailto:${c.email}`, copy: c.email },
+    ig && { k: "인스타그램", v: `@${ig}`, href: `https://instagram.com/${encodeURIComponent(ig)}`, ext: true },
+    c.phone && { k: "전화", v: c.phone, href: `tel:${tel}`, copy: c.phone }
+  ].filter(Boolean);
+  $("#contactBody").innerHTML = `
+    ${ABOUT.image ? `<div class="cc-photo" style="background-image:url('${esc(ABOUT.image)}')"></div>` : ""}
+    <p class="eyebrow">연락하기 · ${esc(ABOUT.name)}</p>
+    <h2 id="contactTitle">${esc(ABOUT.tagline || ABOUT.name)}</h2>
+    ${c.message ? `<p class="cc-msg">${esc(c.message)}</p>` : ""}
+    <ul class="cc-list">${rows.map(r => `
+      <li><span class="cc-k">${r.k}</span>
+        <a class="cc-v" href="${esc(r.href)}"${r.ext ? ' target="_blank" rel="noopener"' : ""}>${esc(r.v)}</a>
+        ${r.copy ? `<button class="cc-copy" data-copy="${esc(r.copy)}" aria-label="${r.k} 복사">복사</button>` : ""}</li>`).join("")}
+    </ul>`;
+  const dlg = $("#contact");
+  $("#contactOpen").onclick = () => dlg.showModal();
+  $("#contactClose").onclick = () => dlg.close();
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });  // 바깥(배경) 클릭 시 닫힘
+  dlg.addEventListener("click", async e => {
+    const b = e.target.closest(".cc-copy"); if (!b) return;
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "복사됨"; }
+    catch { b.textContent = "복사 실패"; }
+    setTimeout(() => (b.textContent = "복사"), 1500);
+  });
+}
 if (ABOUT.image) $("#aboutPhoto").style.backgroundImage = `url('${ABOUT.image}')`;
 else $("#aboutPhoto").remove();
 

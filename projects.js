@@ -20,6 +20,12 @@ const DATA = /*DATA:START*/{
       "학교": "홍익대학교 건축학전공",
       "관심": "여행, 건축답사, 독서",
       "연락": "guswls4241@naver.com"
+    },
+    "contact": {
+      "message": "포트폴리오에 대한 의견이나 함께 이야기 나누고 싶은 도시가 있다면 편하게 연락 주세요.",
+      "email": "guswls4241@naver.com",
+      "instagram": "",
+      "phone": ""
     }
   },
   "scales": {
