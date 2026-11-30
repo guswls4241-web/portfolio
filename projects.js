@@ -24,8 +24,8 @@ const DATA = /*DATA:START*/{
     "contact": {
       "message": "포트폴리오에 대한 의견이나 함께 이야기 나누고 싶은 도시가 있다면 편하게 연락 주세요.",
       "email": "guswls4241@naver.com",
-      "instagram": "",
-      "phone": ""
+      "instagram": "@guswlsss",
+      "phone": "010-3322-4241"
     }
   },
   "scales": {
@@ -205,7 +205,10 @@ const DATA = /*DATA:START*/{
           "region": "강원 태백시",
           "lat": 37.112,
           "lng": 129.035,
-          "pin": [36.95, 129.2],
+          "pin": [
+            36.95,
+            129.2
+          ],
           "image": "projects/related/cheoram.jpg",
           "credit": "사진: 철암역 선탄시설 · Trainholic / CC BY-SA 4.0 · Wikimedia Commons",
           "desc": "탄광 노동자들의 사택과 상가가 하천 위에 늘어선 탄광 마을. 남은 건물들을 보존해 '철암탄광역사촌'으로 재생했다.",
@@ -238,7 +241,10 @@ const DATA = /*DATA:START*/{
           "region": "강원 정선군",
           "lat": 37.207,
           "lng": 128.851,
-          "pin": [37.02, 128.55],
+          "pin": [
+            37.02,
+            128.55
+          ],
           "image": "",
           "credit": "",
           "desc": "삼척탄좌가 문을 닫은 뒤 쇠퇴한 탄광 마을. 옛 정암광업소는 예술 공간 '삼탄아트마인'으로, 골목의 빈집들은 주민이 운영하는 '마을호텔'로 바뀌었다.",
@@ -415,7 +421,10 @@ const DATA = /*DATA:START*/{
           "region": "제주 제주시",
           "lat": 33.506,
           "lng": 126.953,
-          "pin": [33.62, 126.98],
+          "pin": [
+            33.62,
+            126.98
+          ],
           "image": "projects/related/udo.jpg",
           "credit": "사진: 제주영상문화산업진흥원 / 공공누리 제1유형 · Wikimedia Commons",
           "desc": "제주 동쪽의 작은 섬. 렌터카 진입을 제한하고 전기자전거 · 소형 전동차로 섬을 도는 관광이 자리 잡았다.",
@@ -432,7 +441,10 @@ const DATA = /*DATA:START*/{
           "region": "전남 고흥군",
           "lat": 34.468,
           "lng": 127.205,
-          "pin": [34.22, 127.55],
+          "pin": [
+            34.22,
+            127.55
+          ],
           "image": "",
           "credit": "",
           "desc": "거금도 바로 옆의 작은 섬. 섬 곳곳에 작품을 놓아 '지붕 없는 미술관'으로 알려졌다.",
@@ -691,7 +703,10 @@ const DATA = /*DATA:START*/{
           "region": "부산 해운대구",
           "lat": 35.17,
           "lng": 129.175,
-          "pin": [35.17, 129.3],
+          "pin": [
+            35.17,
+            129.3
+          ],
           "image": "projects/related/jwadong.jpg",
           "credit": "사진: 해운대 일대 · kopretinka / CC BY-SA 2.0 · Wikimedia Commons",
           "desc": "1990년대 해운대 신시가지 개발로 조성된 대단지 아파트 주거지. 단지 사이를 잇는 근린상가가 생활의 중심이다.",
