@@ -294,6 +294,9 @@ else $("#aboutPhoto").remove();
 $("#creditList").textContent = SITES.flatMap(s => s.related.filter(r => r.credit).map(r => `${r.name} — ${r.credit.replace(/^사진: /, "").replace(/ · Wikimedia Commons$/, "")}`)).join("  ·  ");
 
 function switchView(v) {
+  // 지도를 떠날 때: 팝업을 닫고 전국 지도로 돌아가, 다른 탭의 배경으로 희미하게 남김
+  if (v !== "map" && document.body.dataset.view === "map" && panel.classList.contains("open")) close();
+  document.body.dataset.view = v;
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.view === v));
   document.querySelectorAll(".view").forEach(s => s.classList.toggle("active", s.id === "view-" + v));
   window.scrollTo(0, 0);

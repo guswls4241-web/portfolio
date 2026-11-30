@@ -33,6 +33,15 @@ em{font-family:"Noto Serif KR",serif;font-style:normal;font-weight:400;color:#5b
 
 /* 지도 */
 #view-map{position:relative;height:100vh;overflow:hidden}
+/* 지도는 항상 배경에 깔림: 도시 · 소개 탭에서는 희미하게 남아 연결감 유지 */
+#view-map{display:block;position:fixed;inset:0;height:auto;z-index:0;transition:opacity .6s var(--ease),filter .6s var(--ease)}
+.view:not(#view-map){position:relative;z-index:1}
+body:not([data-view="map"]) #view-map{opacity:.22;filter:grayscale(1);pointer-events:none}
+body:not([data-view="map"]) #view-map .hero,
+body:not([data-view="map"]) #view-map .panel,
+body:not([data-view="map"]) .leaflet-control-container{opacity:0;visibility:hidden}
+body:not([data-view="map"]) #view-map .pin-label,
+body:not([data-view="map"]) #view-map .sub{opacity:.5}
 #map{position:absolute;inset:0;background:var(--bg)}
 .leaflet-container{background:var(--bg);font-family:inherit}
 .leaflet-bottom.leaflet-right{bottom:64px}
