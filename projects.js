@@ -99,15 +99,17 @@ const DATA = /*DATA:START*/{
             "text": "세 개의 산으로 둘러싸여 하천을 따라 선형의 생활 반경이 형성된 도시. 서울의 평균 해발고도가 약 50m인 데 비해 도계읍은 약 800m에 이른다. 도계광업소와 사택단지, 도계역이 도시의 주요 거점을 이룬다.",
             "images": [
               "projects/dogye/4-2-01-mx862zgm0.jpg"
-            ]
+            ],
+            "size": "s"
           },
           {
             "layout": "auto",
             "title": "Spatial Scheme",
             "text": "광업소 리노베이션 — 석탄도시라는 강력한 역사성에 새로운 힘을 주기 위해 재건축보다 리노베이션을 택한다. 자연 재생 — 자연을 해치던 석탄시설이 자연 회복의 구심점이 된다. 보행 연결 — 가운데 공원과 HUB를 중심으로 파편화된 도시구조를 하나의 흐름으로 잇는다.",
             "images": [
-              "projects/dogye/4-2-06-mx865qbh0.jpg"
-            ]
+              "projects/dogye/4-2-06-mx86he7x0.jpg"
+            ],
+            "size": "s"
           },
           {
             "layout": "3",
@@ -117,47 +119,27 @@ const DATA = /*DATA:START*/{
               "projects/dogye/4-2-02-mx8664cl0.jpg",
               "projects/dogye/4-2-03-mx8664d81.jpg",
               "projects/dogye/4-2-05-mx8664em3.jpg"
-            ]
+            ],
+            "size": "m"
           },
           {
-            "layout": "auto",
+            "layout": "3",
             "title": "Architecture",
             "text": "등고선을 따라 놓인 원형 중정을 중심으로 유닛들이 둘러서는 건축 계획.",
             "images": [
-              "projects/dogye/b-site.jpg",
-              "projects/dogye/b-axon.jpg"
-            ]
-          },
-          {
-            "layout": "auto",
-            "title": "",
-            "text": "",
-            "images": [
-              "projects/dogye/b-diagram.jpg"
-            ]
-          },
-          {
-            "layout": "auto",
-            "title": "",
-            "text": "",
-            "images": [
-              "projects/dogye/b-render.jpg",
-              "projects/dogye/b-plan.jpg"
-            ]
+              "projects/dogye/img-mx86ban90.jpg",
+              "projects/dogye/img-mx86baq61.jpg",
+              "projects/dogye/img-mx86mglj0.jpg",
+              "projects/dogye/img-mx86mgmi1.jpg",
+              "projects/dogye/img-mx86mgni2.jpg",
+              "projects/dogye/img-mx86mgof3.jpg"
+            ],
+            "size": "m"
           }
         ],
         "nodesTitle": "Node",
         "nodesText": "파편화된 광업소 시설과 사택단지를 노드로 설정하고, 보행과 브릿지로 하나의 흐름으로 연결한다.",
-        "featured": [
-          {
-            "src": "projects/dogye/node-hub.jpg",
-            "cap": "허브시설 — 철로를 따라 대형 저탄장으로 연결"
-          },
-          {
-            "src": "projects/dogye/node-bridge.jpg",
-            "cap": "창작시설 — 동선이 분리되어 브릿지를 통해 연결"
-          }
-        ],
+        "featured": [],
         "nodes": [
           {
             "src": "projects/dogye/node-1.jpg",
@@ -192,12 +174,8 @@ const DATA = /*DATA:START*/{
             "cap": "저탄장 — 마을을 조망하는 광장과 녹지 복원 공원"
           }
         ],
-        "panels": [
-          "projects/dogye/panel-1.jpg",
-          "projects/dogye/panel-2.jpg",
-          "projects/dogye/b-full.jpg"
-        ],
-        "pdf": "projects/dogye/panel.pdf"
+        "panels": [],
+        "pdf": ""
       },
       "related": [
         {
