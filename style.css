@@ -396,6 +396,11 @@ em{font-family:"Noto Serif KR",serif;font-style:normal;font-weight:400;color:#5b
 .p-sec.nodes .p-featured,.p-sec.nodes .p-grid{grid-column:2}
 .p-featured{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .p-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 12px;margin-top:20px}
+/* 노드 사진 배치 '자동' = 원래 모양 유지 (크게 2열, 작은 격자 4열) */
+.p-featured.p-sec-img:not([class*="lay-"]){grid-template-columns:1fr 1fr}
+.p-grid.p-sec-img:not([class*="lay-"]){grid-template-columns:repeat(4,1fr)}
+.p-grid.p-sec-img{gap:12px 12px}
+@media (max-width:900px){.p-grid.p-sec-img:not([class*="lay-"]){grid-template-columns:1fr 1fr}}
 .p-panels{display:grid;gap:16px}
 /* 패널 배치 '자동' = 예전처럼 한 줄에 1장씩 */
 .p-panels.p-sec-img:not([class*="lay-"]){grid-template-columns:1fr}

@@ -20,6 +20,8 @@
 const id = new URLSearchParams(location.search).get("id");
 const s = SITES.find(x => x.id === id);
 const root = document.getElementById("project");
+// 관리자 '사진 배치 · 크기' → 클래스 (자동이면 그 블록의 원래 모양 유지)
+const layCls = (lay, size, n) => `p-sec-img n${n}${lay && lay !== "auto" ? ` lay-${lay}` : ""} size-${size || "auto"}`;
 const pic = (src, cap = "", cls = "") =>
   `<figure class="${cls}"><img src="${src}" alt="${cap}" loading="lazy">${cap ? `<figcaption>${cap}</figcaption>` : ""}</figure>`;
 
@@ -77,8 +79,8 @@ if (!s || !s.detail) {
 
     ${d.nodes ? `<section class="p-sec nodes">
       <div class="p-sec-txt"><h4>${d.nodesTitle}</h4><p>${d.nodesText || ""}</p></div>
-      <div class="p-featured">${(d.featured || []).map(f => pic(f.src, f.cap)).join("")}</div>
-      <div class="p-grid">${d.nodes.map(n => pic(n.src, n.cap)).join("")}</div>
+      <div class="p-featured ${layCls(d.featuredLayout, d.featuredSize, (d.featured || []).length)}">${(d.featured || []).map(f => pic(f.src, f.cap)).join("")}</div>
+      <div class="p-grid ${layCls(d.nodesLayout, d.nodesSize, d.nodes.length)}">${d.nodes.map(n => pic(n.src, n.cap)).join("")}</div>
     </section>` : ""}
 
     <section class="p-sec">

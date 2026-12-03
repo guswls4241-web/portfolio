@@ -151,9 +151,9 @@ const LAYOUTS = [
   ["side3", "큰 1장 + 옆에 3장", '<rect x="1" y="1" width="28" height="28" rx="2"/><rect x="32" y="1" width="11" height="8.5" rx="1.5"/><rect x="32" y="10.75" width="11" height="8.5" rx="1.5"/><rect x="32" y="20.5" width="11" height="8.5" rx="1.5"/>'],
   ["pair4", "큰 2장 + 작게 4장", '<rect x="1" y="1" width="10" height="28" rx="1.5"/><rect x="12.5" y="1" width="10" height="28" rx="1.5"/><rect x="25" y="1" width="8.5" height="13" rx="1.5"/><rect x="35" y="1" width="8" height="13" rx="1.5"/><rect x="25" y="16" width="8.5" height="13" rx="1.5"/><rect x="35" y="16" width="8" height="13" rx="1.5"/>']
 ];
-const layoutPick = (path) => {
+const layoutPick = (path, label = "사진 배치") => {
   const v = get(root(), path) || "auto";
-  return `<div class="f wide"><span>사진 배치</span><div class="lay-pick" role="radiogroup">
+  return `<div class="f wide"><span>${label}</span><div class="lay-pick" role="radiogroup">
     ${LAYOUTS.map(([val, txt, svg]) => `<label><input type="radio" name="lay-${path}" data-path="${path}" data-kind="text" value="${val}" ${val === v ? "checked" : ""}>
       <svg viewBox="0 0 44 30" fill="currentColor" aria-hidden="true">${svg}</svg>${txt}</label>`).join("")}
   </div></div>`;
@@ -166,9 +166,9 @@ const SIZES = [
   ["m", "보통", '<rect x="1" y="5" width="29" height="20" rx="2"/><rect x="1" y="1" width="42" height="28" rx="2" fill="none" stroke="currentColor" opacity=".3"/>'],
   ["s", "작게", '<rect x="1" y="9" width="19" height="12" rx="2"/><rect x="1" y="1" width="42" height="28" rx="2" fill="none" stroke="currentColor" opacity=".3"/>']
 ];
-const sizePick = (path) => {
+const sizePick = (path, label = "사진 크기") => {
   const v = get(root(), path) || "auto";
-  return `<div class="f wide"><span>사진 크기</span><div class="lay-pick" role="radiogroup">
+  return `<div class="f wide"><span>${label}</span><div class="lay-pick" role="radiogroup">
     ${SIZES.map(([val, txt, svg]) => `<label><input type="radio" name="size-${path}" data-path="${path}" data-kind="text" value="${val}" ${val === v ? "checked" : ""}>
       <svg viewBox="0 0 44 30" fill="currentColor" aria-hidden="true">${svg}</svg>${txt}</label>`).join("")}
   </div><small>사진이 작아서 깨져 보이면 '보통'이나 '작게'를 고르세요.</small></div>`;
@@ -265,7 +265,11 @@ function tDetail(s) {
     <div class="grid">
       ${field("제목", "detail.nodesTitle", { ph: "예: Node" })}
       ${field("설명", "detail.nodesText", { type: "textarea", wide: true })}
+      ${layoutPick("detail.featuredLayout", "크게 보일 사진 · 배치")}
+      ${sizePick("detail.featuredSize", "크게 보일 사진 · 크기")}
       ${imgList("크게 보일 사진 (2장 권장)", "detail.featured", s.id, { caps: true })}
+      ${layoutPick("detail.nodesLayout", "작은 사진 격자 · 배치")}
+      ${sizePick("detail.nodesSize", "작은 사진 격자 · 크기")}
       ${imgList("작은 사진 격자", "detail.nodes", s.id, { caps: true })}
     </div></section>
   <section class="panel"><h2>제출 패널</h2>

@@ -584,7 +584,7 @@ const DATA = /*DATA:START*/{
       "region": "서울 서초구",
       "lat": 37.504,
       "lng": 126.995,
-      "image": "projects/banpo/hero.jpg",
+      "image": "projects/banpo/4-1-1-mx87leni0.jpg",
       "pin": [
         37.42,
         126.99
@@ -635,7 +635,12 @@ const DATA = /*DATA:START*/{
           "형식": "스튜디오"
         },
         "hero": [
-          "projects/banpo/hero.jpg"
+          "projects/banpo/4-1-1-mx87lts10.jpg",
+          "projects/banpo/4-1-2-mx87ltui1.jpg",
+          "projects/banpo/4-1-3-mx87ltwi2.jpg",
+          "projects/banpo/4-1-4-mx87ltyu3.jpg",
+          "projects/banpo/4-1-5-mx87lu114.jpg",
+          "projects/banpo/4-1-6-mx87lu355.jpg"
         ],
         "sections": [
           {
@@ -643,9 +648,9 @@ const DATA = /*DATA:START*/{
             "title": "Threshold",
             "text": "현재 장벽으로 서 있는 부지를 조각들로 나누고 시야가 통하게 배치해, 동선과 시야로 도시의 분절을 완화한다.",
             "images": [
-              "projects/banpo/diagram.jpg",
-              "projects/banpo/photos.jpg"
-            ]
+              "projects/banpo/diagram.jpg"
+            ],
+            "size": "m"
           },
           {
             "layout": "auto",
@@ -653,12 +658,38 @@ const DATA = /*DATA:START*/{
             "text": "공용과 사적 영역을 단계적으로 나누는 유닛 조합으로 코하우징을 구성한다.",
             "images": [
               "projects/banpo/units.jpg"
-            ]
+            ],
+            "size": "m"
           }
         ],
-        "panels": [
-          "projects/banpo/page-1.jpg"
-        ]
+        "panels": [],
+        "featured": [
+          {
+            "src": "projects/banpo/4-1-2-mx87u98d0.jpg",
+            "cap": ""
+          },
+          {
+            "src": "projects/banpo/4-1-3-mx87u9bh1.jpg",
+            "cap": ""
+          },
+          {
+            "src": "projects/banpo/4-1-4-mx87u9db2.jpg",
+            "cap": ""
+          },
+          {
+            "src": "projects/banpo/4-1-5-mx87u9fr3.jpg",
+            "cap": ""
+          },
+          {
+            "src": "projects/banpo/4-1-6-mx87u9hu4.jpg",
+            "cap": ""
+          }
+        ],
+        "nodesText": "",
+        "nodesTitle": "",
+        "nodes": [],
+        "panelsLayout": "row32",
+        "panelsSize": "m"
       },
       "related": [
         {
