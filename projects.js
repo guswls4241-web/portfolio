@@ -302,7 +302,7 @@ const DATA = /*DATA:START*/{
             "size": "s"
           },
           {
-            "layout": "side3",
+            "layout": "sq4",
             "title": "마을 휴게소 및 사면",
             "text": "마을 휴게소와 거금도 휴게소 사이에 원형 교차로를 두어 두 곳 모두 접근하기 쉽게 하고, 휴게소를 모빌리티 탑승의 시작점으로 바꾼다. 지하 1층은 사면을 활용한 주민문화공간과 모빌리티 정비소, 지상 1층은 모빌리티 렌탈과 주차장, 지상 2층은 라운지와 금진항으로 건너가는 브릿지다.",
             "images": [
@@ -311,32 +311,32 @@ const DATA = /*DATA:START*/{
               "projects/geumjin/2-mx86xtmb1.jpg",
               "projects/geumjin/1-mx86xtqd2.jpg"
             ],
-            "size": "s"
+            "size": "m"
           },
           {
-            "layout": "auto",
+            "layout": "sq4",
             "title": "철룡산 데크",
             "text": "마을 휴게소, 마을회관, 마을 입구, 해안 일주도로, 마을길을 잇는 중심 축. 관광객에게는 탁 트인 전망의 데크 코스, 주민에게는 가파른 사면을 오르지 않고 마을을 오가는 안전한 보행로이자 모빌리티 길이다. 들머리, 첫째·둘째·셋째 마루가 '겹침'과 '스침'을 만드는 사회적 접점이 된다.",
             "images": [
-              "projects/geumjin/deck-maru.jpg"
-            ]
+              "projects/geumjin/1-1-mx8730n80.jpg",
+              "projects/geumjin/0729-mx8730sg1.jpg",
+              "projects/geumjin/img-mx8730xn2.jpg",
+              "projects/geumjin/1-mx87312j3.jpg"
+            ],
+            "size": "m"
           },
           {
-            "layout": "auto",
+            "layout": "3",
             "title": "마을 내부 노드 연결",
             "text": "농막은 도로에서 벽면까지만 이어 외부인이 들르는 카페 · 편의시설로, 빈집은 벽을 타고 지붕까지 이어 주민 작업장 · 라운지로, 코너는 도로–벽–지붕–도로로 이어 그늘 쉼터로 바꾼다. 끊긴 마을길을 이어 보행자와 모빌리티가 함께 쓰는 순환형 무장애 도로를 만든다.",
             "images": [
-              "projects/geumjin/node-types.jpg"
-            ]
-          },
-          {
-            "layout": "auto",
-            "title": "",
-            "text": "",
-            "images": [
-              "projects/geumjin/village-map.jpg",
-              "projects/geumjin/village-night.jpg"
-            ]
+              "projects/geumjin/5-mx873su90.jpg",
+              "projects/geumjin/6-mx873sxb1.jpg",
+              "projects/geumjin/7-mx873sz82.jpg",
+              "projects/geumjin/3-mx874j080.jpg",
+              "projects/geumjin/04-mx874j3a1.jpg"
+            ],
+            "size": "m"
           },
           {
             "layout": "auto",

@@ -356,6 +356,16 @@ em{font-family:"Noto Serif KR",serif;font-style:normal;font-weight:400;color:#5b
   .p-sec-img.lay-pair4 figure:nth-child(n){grid-column:auto;grid-row:auto}
   .p-sec-img.lay-pair4 figure:nth-child(-n+2) img{aspect-ratio:3/4;height:auto}
 }
+/* 위 3장 + 아래 2장: 6칸 격자에서 위는 2칸씩, 아래는 3칸씩 (5장 단위로 반복) */
+.p-sec-img.lay-row32{grid-template-columns:repeat(6,1fr)}
+.p-sec-img.lay-row32 figure:nth-child(5n+1),.p-sec-img.lay-row32 figure:nth-child(5n+2),.p-sec-img.lay-row32 figure:nth-child(5n+3){grid-column:span 2}
+.p-sec-img.lay-row32 figure:nth-child(5n+4),.p-sec-img.lay-row32 figure:nth-child(5n){grid-column:span 3}
+.p-sec-img.lay-row32 figure:nth-child(5n+1) img,.p-sec-img.lay-row32 figure:nth-child(5n+2) img,.p-sec-img.lay-row32 figure:nth-child(5n+3) img{aspect-ratio:7/5;object-fit:cover}
+.p-sec-img.lay-row32 figure:nth-child(5n+4) img,.p-sec-img.lay-row32 figure:nth-child(5n) img{aspect-ratio:5/3;object-fit:cover}
+@media (max-width:900px){
+  .p-sec-img.lay-row32{grid-template-columns:1fr 1fr}
+  .p-sec-img.lay-row32 figure:nth-child(n){grid-column:auto}
+}
 /* 정사각 4장 · 세로로 긴 4장: 한 줄에 4장, 같은 크기로 잘라 맞춤 */
 .p-sec-img.lay-sq4,.p-sec-img.lay-tall4{grid-template-columns:repeat(4,1fr)}
 .p-sec-img.lay-sq4 img{aspect-ratio:1;object-fit:cover}
