@@ -145,6 +145,7 @@ const LAYOUTS = [
   ["3", "3열", '<rect x="1" y="1" width="13" height="28" rx="2"/><rect x="15.5" y="1" width="13" height="28" rx="2"/><rect x="30" y="1" width="13" height="28" rx="2"/>'],
   ["feature", "큰 1장 + 작게", '<rect x="1" y="1" width="42" height="17" rx="2"/><rect x="1" y="20" width="13" height="9" rx="2"/><rect x="15.5" y="20" width="13" height="9" rx="2"/><rect x="30" y="20" width="13" height="9" rx="2"/>'],
   ["full", "전체 폭", '<rect x="1" y="1" width="42" height="7" rx="1" opacity=".35"/><rect x="1" y="10" width="42" height="19" rx="2"/>'],
+  ["side3", "큰 1장 + 옆에 3장", '<rect x="1" y="1" width="28" height="28" rx="2"/><rect x="32" y="1" width="11" height="8.5" rx="1.5"/><rect x="32" y="10.75" width="11" height="8.5" rx="1.5"/><rect x="32" y="20.5" width="11" height="8.5" rx="1.5"/>'],
   ["pair4", "큰 2장 + 작게 4장", '<rect x="1" y="1" width="10" height="28" rx="1.5"/><rect x="12.5" y="1" width="10" height="28" rx="1.5"/><rect x="25" y="1" width="8.5" height="13" rx="1.5"/><rect x="35" y="1" width="8" height="13" rx="1.5"/><rect x="25" y="16" width="8.5" height="13" rx="1.5"/><rect x="35" y="16" width="8" height="13" rx="1.5"/>']
 ];
 const layoutPick = (path) => {

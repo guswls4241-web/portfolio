@@ -356,6 +356,19 @@ em{font-family:"Noto Serif KR",serif;font-style:normal;font-weight:400;color:#5b
   .p-sec-img.lay-pair4 figure:nth-child(n){grid-column:auto;grid-row:auto}
   .p-sec-img.lay-pair4 figure:nth-child(-n+2) img{aspect-ratio:3/4;height:auto}
 }
+/* 큰 1장 + 옆에 3장: 왼쪽 큰 사진, 오른쪽에 가로로 긴 사진 3장을 세로로 */
+.p-sec-img.lay-side3{grid-template-columns:2.4fr 24px 1fr;align-items:stretch}
+.p-sec-img.lay-side3 figure:nth-child(1){grid-column:1;grid-row:1/4}
+.p-sec-img.lay-side3 figure:nth-child(n+2){grid-column:3}
+.p-sec-img.lay-side3 figure:nth-child(1) img{height:100%;object-fit:cover}
+.p-sec-img.lay-side3 figure:nth-child(n+2) img{aspect-ratio:3/2;object-fit:cover}
+.p-sec-img.lay-side3 figure:nth-child(n+5){grid-column:1/-1}
+@media (max-width:900px){
+  .p-sec-img.lay-side3{grid-template-columns:1fr 1fr 1fr}
+  .p-sec-img.lay-side3 figure:nth-child(1){grid-column:1/-1;grid-row:auto}
+  .p-sec-img.lay-side3 figure:nth-child(1) img{height:auto;aspect-ratio:auto}
+  .p-sec-img.lay-side3 figure:nth-child(n+2){grid-column:auto}
+}
 /* 사진 크기 (관리자 '사진 크기'): 자동 = 1장일 때 원본보다 크게 늘리지 않음 */
 #project .p-sec-img.size-auto.n1 figure img{width:auto;max-width:100%}
 .p-sec-img.size-m{width:70%}

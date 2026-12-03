@@ -123,7 +123,7 @@ const DATA = /*DATA:START*/{
             "size": "m"
           },
           {
-            "layout": "3",
+            "layout": "pair4",
             "title": "Architecture",
             "text": "등고선을 따라 놓인 원형 중정을 중심으로 유닛들이 둘러서는 건축 계획.",
             "images": [
@@ -242,7 +242,7 @@ const DATA = /*DATA:START*/{
       "region": "전남 고흥군 거금도",
       "lat": 34.443,
       "lng": 127.16,
-      "image": "projects/geumjin/hero.jpg",
+      "image": "projects/geumjin/1-mx86stve0.jpg",
       "cityType": "섬 어촌 마을",
       "category": {
         "scale": "Urban",
@@ -289,7 +289,7 @@ const DATA = /*DATA:START*/{
           "주요시설": "마을 휴게소 · 철룡산 데크 · 마을회관 · 마을길"
         },
         "hero": [
-          "projects/geumjin/hero.jpg"
+          "projects/geumjin/1-mx86t81n0.jpg"
         ],
         "sections": [
           {
@@ -297,25 +297,21 @@ const DATA = /*DATA:START*/{
             "title": "Master Plan",
             "text": "연결되는 길을 주제로 마을 휴게소에서 철룡산을 지나 마을회관과 마을길까지 이어, 마을이 하나로 연결되는 것을 강조한다. 길을 중심으로 이어지는 노드들은 지면과 벽, 지붕까지 하나의 흐름으로 끊김 없이 연결되어 하나 된 마을을 상징한다.",
             "images": [
-              "projects/geumjin/deck-map.jpg"
-            ]
+              "projects/geumjin/2-mx86tqef0.jpg"
+            ],
+            "size": "s"
           },
           {
-            "layout": "auto",
+            "layout": "feature",
             "title": "마을 휴게소 및 사면",
             "text": "마을 휴게소와 거금도 휴게소 사이에 원형 교차로를 두어 두 곳 모두 접근하기 쉽게 하고, 휴게소를 모빌리티 탑승의 시작점으로 바꾼다. 지하 1층은 사면을 활용한 주민문화공간과 모빌리티 정비소, 지상 1층은 모빌리티 렌탈과 주차장, 지상 2층은 라운지와 금진항으로 건너가는 브릿지다.",
             "images": [
-              "projects/geumjin/rest-hero.jpg",
-              "projects/geumjin/rest-plan.jpg"
-            ]
-          },
-          {
-            "layout": "auto",
-            "title": "",
-            "text": "",
-            "images": [
-              "projects/geumjin/rest-floors.jpg"
-            ]
+              "projects/geumjin/img-mx86x69e0.jpg",
+              "projects/geumjin/1-mx86xtgf0.jpg",
+              "projects/geumjin/2-mx86xtmb1.jpg",
+              "projects/geumjin/1-mx86xtqd2.jpg"
+            ],
+            "size": "s"
           },
           {
             "layout": "auto",
