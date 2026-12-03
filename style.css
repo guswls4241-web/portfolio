@@ -397,6 +397,8 @@ em{font-family:"Noto Serif KR",serif;font-style:normal;font-weight:400;color:#5b
 .p-featured{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .p-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 12px;margin-top:20px}
 .p-panels{display:grid;gap:16px}
+/* 패널 배치 '자동' = 예전처럼 한 줄에 1장씩 */
+.p-panels.p-sec-img:not([class*="lay-"]){grid-template-columns:1fr}
 .p-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:40px;font-size:14px;color:var(--mute)}
 .p-foot a{color:var(--fg);font-weight:500}
 /* 이미지 크게 보기: 네이티브 <dialog> */

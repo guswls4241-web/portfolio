@@ -83,7 +83,7 @@ if (!s || !s.detail) {
 
     <section class="p-sec">
       <div class="p-sec-txt"><h4>Panels</h4>${d.pdf ? `<p><a href="${d.pdf}" target="_blank">PDF 열기 ↗</a></p>` : ""}</div>
-      <div class="p-panels">${(d.panels || []).map(p => pic(p)).join("")}</div>
+      <div class="p-panels p-sec-img n${(d.panels || []).length}${d.panelsLayout && d.panelsLayout !== "auto" ? ` lay-${d.panelsLayout}` : ""} size-${d.panelsSize || "auto"}">${(d.panels || []).map(p => pic(p)).join("")}</div>
     </section>
 
     <nav class="p-foot">

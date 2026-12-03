@@ -326,7 +326,7 @@ const DATA = /*DATA:START*/{
             "size": "m"
           },
           {
-            "layout": "3",
+            "layout": "row32",
             "title": "마을 내부 노드 연결",
             "text": "농막은 도로에서 벽면까지만 이어 외부인이 들르는 카페 · 편의시설로, 빈집은 벽을 타고 지붕까지 이어 주민 작업장 · 라운지로, 코너는 도로–벽–지붕–도로로 이어 그늘 쉼터로 바꾼다. 끊긴 마을길을 이어 보행자와 모빌리티가 함께 쓰는 순환형 무장애 도로를 만든다.",
             "images": [
@@ -339,21 +339,16 @@ const DATA = /*DATA:START*/{
             "size": "m"
           },
           {
-            "layout": "auto",
+            "layout": "side3",
             "title": "마을회관",
             "text": "마을 내부와 철룡산 데크를 잇는 핵심 거점. 지하 1층은 물리치료실과 마을창고, 지상 1층은 다목적실과 모빌리티 마당, 지상 2층은 신발을 벗고 들어가는 마을 쉼터와 운영사무실이다. 모빌리티 2대가 함께 타는 대형 엘리베이터로 데크에 바로 오를 수 있다.",
             "images": [
-              "projects/geumjin/hall-hero.jpg",
-              "projects/geumjin/hall-section.jpg"
-            ]
-          },
-          {
-            "layout": "auto",
-            "title": "",
-            "text": "",
-            "images": [
-              "projects/geumjin/hall-floors.jpg"
-            ]
+              "projects/geumjin/1-0729-mx877yqu0.jpg",
+              "projects/geumjin/img-mx877ywq1.jpg",
+              "projects/geumjin/img-mx877z1m2.jpg",
+              "projects/geumjin/0729-mx877z783.jpg"
+            ],
+            "size": "m"
           },
           {
             "layout": "auto",
@@ -361,17 +356,12 @@ const DATA = /*DATA:START*/{
             "text": "차량 통행이 적고 대중교통이 부족하며 짐을 실어 나를 일이 잦은 농어촌에서, 퍼스널 모빌리티는 고령자와 농어민에게 가장 현실적인 이동 수단이 될 수 있다. 이동권을 높여 생활 시설과의 거리를 줄이고, 관광객의 체류 시간을 늘려 지역 소비를 만든다. 금진마을은 모빌리티의 농어촌 실증 거점, '퍼스널 모빌리티 개발 허브'로 성장할 수 있다.",
             "images": [
               "projects/geumjin/page-6.jpg"
-            ]
+            ],
+            "size": "m"
           }
         ],
-        "panels": [
-          "projects/geumjin/page-1.jpg",
-          "projects/geumjin/page-2.jpg",
-          "projects/geumjin/page-3.jpg",
-          "projects/geumjin/page-4.jpg",
-          "projects/geumjin/page-5.jpg",
-          "projects/geumjin/page-6.jpg"
-        ]
+        "panels": [],
+        "pdf": "projects/geumjin/a3-mx87agv00.pdf"
       },
       "related": [
         {
@@ -454,7 +444,7 @@ const DATA = /*DATA:START*/{
       "region": "서울 종로구",
       "lat": 37.5735,
       "lng": 127.002,
-      "image": "projects/hyoje/hero.jpg",
+      "image": "projects/hyoje/3-2-1-mx87bg520.jpg",
       "pin": [
         37.68,
         127
@@ -505,38 +495,53 @@ const DATA = /*DATA:START*/{
           "형식": "리노베이션"
         },
         "hero": [
-          "projects/hyoje/hero.jpg"
+          "projects/hyoje/3-2-1-mx87brbw0.jpg",
+          "projects/hyoje/3-2-2-mx87hmhy0.jpg",
+          "projects/hyoje/3-2-1-mx87hmk31.jpg",
+          "projects/hyoje/3-2-2-mx87hmlx2.jpg"
         ],
         "sections": [
           {
-            "layout": "auto",
+            "layout": "sq4",
             "title": "Program",
             "text": "꽃시장 상인, 교육 관계자, 원예 작업자를 주 사용자로 설정하고 작업·교육·재배·행사·테라피 활동을 담는다. 대지 안쪽으로 들어갈수록 유닛이 작아지도록 프로그램을 구성했다. 덜어내기 — 연결하기 — 올리기 — 배치하기 — 밀어내기.",
             "images": [
-              "projects/hyoje/process.jpg"
-            ]
+              "projects/hyoje/3-2-03-mx87d5671.jpg",
+              "projects/hyoje/3-2-04-mx87d56v2.jpg",
+              "projects/hyoje/3-2-05-mx87d57k3.jpg",
+              "projects/hyoje/3-2-06-mx87d58c4.jpg"
+            ],
+            "size": "m"
           },
           {
-            "layout": "auto",
+            "layout": "side3",
             "title": "Circulation",
             "text": "외부 접근과 내부 접근이 모두 가능한 선적인 산책로가 공간들을 이으며 길게 거닐 수 있는 실이 된다. 꽃시장 오픈공간은 행사와 커뮤니티, 선큰은 축제와 여가, 수공간은 테라피를 위한 곳이다.",
             "images": [
-              "projects/hyoje/axon.jpg"
-            ]
+              "projects/hyoje/3-2-01-mx87f0180.jpg",
+              "projects/hyoje/3-2-07-mx87fm6d0.jpg",
+              "projects/hyoje/3-2-08-mx87fm791.jpg"
+            ],
+            "size": "m"
           },
           {
-            "layout": "auto",
+            "layout": "1",
             "title": "Section",
             "text": "동선의 수직적 연결과 관통하는 수평적 연결.",
             "images": [
-              "projects/hyoje/section.jpg"
-            ]
+              "projects/hyoje/3-2-09-mx87hasl0.jpg"
+            ],
+            "size": "s"
           }
         ],
         "panels": [
-          "projects/hyoje/page-1.jpg",
-          "projects/hyoje/page-2.jpg"
-        ]
+          "projects/hyoje/3-2-2-mx87jsb10.jpg",
+          "projects/hyoje/3-2-1-mx87jsdt1.jpg",
+          "projects/hyoje/3-2-2-mx87jsgi2.jpg"
+        ],
+        "nodesTitle": "",
+        "featured": [],
+        "nodesText": ""
       },
       "related": [
         {

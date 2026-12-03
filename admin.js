@@ -270,6 +270,8 @@ function tDetail(s) {
     </div></section>
   <section class="panel"><h2>제출 패널</h2>
     <div class="grid">
+      ${layoutPick("detail.panelsLayout")}
+      ${sizePick("detail.panelsSize")}
       ${imgList("패널 이미지", "detail.panels", s.id)}
       ${imgOne("패널 PDF (선택)", "detail.pdf", s.id, ".pdf,application/pdf")}
     </div></section>`;
