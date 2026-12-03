@@ -356,6 +356,11 @@ em{font-family:"Noto Serif KR",serif;font-style:normal;font-weight:400;color:#5b
   .p-sec-img.lay-pair4 figure:nth-child(n){grid-column:auto;grid-row:auto}
   .p-sec-img.lay-pair4 figure:nth-child(-n+2) img{aspect-ratio:3/4;height:auto}
 }
+/* 정사각 4장 · 세로로 긴 4장: 한 줄에 4장, 같은 크기로 잘라 맞춤 */
+.p-sec-img.lay-sq4,.p-sec-img.lay-tall4{grid-template-columns:repeat(4,1fr)}
+.p-sec-img.lay-sq4 img{aspect-ratio:1;object-fit:cover}
+.p-sec-img.lay-tall4 img{aspect-ratio:4/9;object-fit:cover}
+@media (max-width:900px){.p-sec-img.lay-sq4,.p-sec-img.lay-tall4{grid-template-columns:1fr 1fr}}
 /* 큰 1장 + 옆에 3장: 왼쪽 큰 사진, 오른쪽에 가로로 긴 사진 3장을 세로로 */
 .p-sec-img.lay-side3{grid-template-columns:2.4fr 24px 1fr;align-items:stretch}
 .p-sec-img.lay-side3 figure:nth-child(1){grid-column:1;grid-row:1/4}
