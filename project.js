@@ -72,7 +72,7 @@ if (!s || !s.detail) {
     ${d.sections.map(sec => `
       <section class="p-sec ${sec.title ? "" : "cont"}">
         <div class="p-sec-txt">${sec.title ? `<h4>${sec.title}</h4>` : ""}<p>${sec.text}</p></div>
-        <div class="p-sec-img n${sec.images.length}${sec.layout && sec.layout !== "auto" ? ` lay-${sec.layout}` : ""}">${sec.images.map(src => pic(src)).join("")}</div>
+        <div class="p-sec-img n${sec.images.length}${sec.layout && sec.layout !== "auto" ? ` lay-${sec.layout}` : ""} size-${sec.size || "auto"}">${sec.images.map(src => pic(src)).join("")}</div>
       </section>`).join("")}
 
     ${d.nodes ? `<section class="p-sec nodes">

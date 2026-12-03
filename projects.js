@@ -43,7 +43,7 @@ const DATA = /*DATA:START*/{
       "region": "강원 삼척시",
       "lat": 37.238,
       "lng": 129.042,
-      "image": "projects/dogye/render-street.jpg",
+      "image": "projects/dogye/3-mx85z5gs0.jpg",
       "cityType": "폐광 지역",
       "category": {
         "scale": "Urban",
@@ -90,8 +90,7 @@ const DATA = /*DATA:START*/{
           "유형": "도시재생 · 마스터플랜"
         },
         "hero": [
-          "projects/dogye/render-street.jpg",
-          "projects/dogye/render-aerial.jpg"
+          "projects/dogye/3-mx8629wo0.jpg"
         ],
         "sections": [
           {
@@ -99,8 +98,7 @@ const DATA = /*DATA:START*/{
             "title": "Site",
             "text": "세 개의 산으로 둘러싸여 하천을 따라 선형의 생활 반경이 형성된 도시. 서울의 평균 해발고도가 약 50m인 데 비해 도계읍은 약 800m에 이른다. 도계광업소와 사택단지, 도계역이 도시의 주요 거점을 이룬다.",
             "images": [
-              "projects/dogye/site-info.jpg",
-              "projects/dogye/site-analysis.jpg"
+              "projects/dogye/4-2-01-mx862zgm0.jpg"
             ]
           },
           {
@@ -108,15 +106,17 @@ const DATA = /*DATA:START*/{
             "title": "Spatial Scheme",
             "text": "광업소 리노베이션 — 석탄도시라는 강력한 역사성에 새로운 힘을 주기 위해 재건축보다 리노베이션을 택한다. 자연 재생 — 자연을 해치던 석탄시설이 자연 회복의 구심점이 된다. 보행 연결 — 가운데 공원과 HUB를 중심으로 파편화된 도시구조를 하나의 흐름으로 잇는다.",
             "images": [
-              "projects/dogye/scheme.jpg"
+              "projects/dogye/4-2-06-mx865qbh0.jpg"
             ]
           },
           {
-            "layout": "auto",
+            "layout": "3",
             "title": "Strategy",
             "text": "산업 구조 변화, 지속 가능한 도시, 보행친화도시, 경관공간 재편, 지역 아이덴티티 강화, 자족기능 확보. 산업·녹지·생활 축·보행의 네 가지 연계로 생산–교육–체험–판매–전시까지 이어지는 모델을 만든다.",
             "images": [
-              "projects/dogye/strategy.jpg"
+              "projects/dogye/4-2-02-mx8664cl0.jpg",
+              "projects/dogye/4-2-03-mx8664d81.jpg",
+              "projects/dogye/4-2-05-mx8664em3.jpg"
             ]
           },
           {

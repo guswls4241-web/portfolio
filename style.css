@@ -339,6 +339,11 @@ em{font-family:"Noto Serif KR",serif;font-style:normal;font-weight:400;color:#5b
 .p-sec-img.lay-feature{grid-template-columns:repeat(3,1fr)}
 .p-sec-img.lay-feature figure:first-child{grid-column:1/-1}
 .p-sec-img.lay-full{grid-template-columns:1fr}
+/* 사진 크기 (관리자 '사진 크기'): 자동 = 1장일 때 원본보다 크게 늘리지 않음 */
+#project .p-sec-img.size-auto.n1 figure img{width:auto;max-width:100%}
+.p-sec-img.size-m{width:70%}
+.p-sec-img.size-s{width:45%}
+@media (max-width:900px){.p-sec-img.size-m,.p-sec-img.size-s{width:100%}}
 .p-sec:has(.lay-full){grid-template-columns:1fr}
 .p-sec:has(.lay-full) .p-sec-txt{position:static;max-width:720px}
 @media (max-width:900px){.p-sec-img.lay-2,.p-sec-img.lay-3,.p-sec-img.lay-feature{grid-template-columns:1fr 1fr}}

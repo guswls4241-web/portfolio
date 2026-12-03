@@ -154,6 +154,21 @@ const layoutPick = (path) => {
   </div></div>`;
 };
 
+// 섹션 사진 크기 (칸 폭 대비). 자동 = 사진이 1장이면 원본보다 크게 늘리지 않음
+const SIZES = [
+  ["auto", "자동", '<rect x="9" y="5" width="26" height="20" rx="2"/>'],
+  ["l", "크게", '<rect x="1" y="1" width="42" height="28" rx="2"/>'],
+  ["m", "보통", '<rect x="1" y="5" width="29" height="20" rx="2"/><rect x="1" y="1" width="42" height="28" rx="2" fill="none" stroke="currentColor" opacity=".3"/>'],
+  ["s", "작게", '<rect x="1" y="9" width="19" height="12" rx="2"/><rect x="1" y="1" width="42" height="28" rx="2" fill="none" stroke="currentColor" opacity=".3"/>']
+];
+const sizePick = (path) => {
+  const v = get(root(), path) || "auto";
+  return `<div class="f wide"><span>사진 크기</span><div class="lay-pick" role="radiogroup">
+    ${SIZES.map(([val, txt, svg]) => `<label><input type="radio" name="size-${path}" data-path="${path}" data-kind="text" value="${val}" ${val === v ? "checked" : ""}>
+      <svg viewBox="0 0 44 30" fill="currentColor" aria-hidden="true">${svg}</svg>${txt}</label>`).join("")}
+  </div><small>사진이 작아서 깨져 보이면 '보통'이나 '작게'를 고르세요.</small></div>`;
+};
+
 // ── 화면 그리기 ──────────────────────────────
 function renderSide() {
   $("#siteList").innerHTML = DATA.sites.map((s, i) => `<li>
@@ -237,6 +252,7 @@ function tDetail(s) {
           ${field("섹션 제목", `detail.sections.${i}.title`, { ph: "예: Site, Concept, Plan" })}
           ${field("설명", `detail.sections.${i}.text`, { type: "textarea", wide: true })}
           ${layoutPick(`detail.sections.${i}.layout`)}
+          ${sizePick(`detail.sections.${i}.size`)}
           ${imgList("사진", `detail.sections.${i}.images`, s.id)}
         </div></div>`).join("") : `<p class="empty">섹션이 없습니다.</p>`}
   </section>
