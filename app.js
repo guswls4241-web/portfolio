@@ -286,6 +286,31 @@ $("#aboutLead").textContent = ABOUT.desc;
 $("#aboutEyebrow").textContent = `소개 · ${ABOUT.name}`;
 $("#aboutTitle").textContent = (ABOUT.tagline || ABOUT.name).trim();
 
+// 소개글 높이를 사진 높이에 맞춤: 글자 크기를 16px → 최소 10px 사이에서 맞는 크기로 줄임
+function fitAboutLead() {
+  const lead = $("#aboutLead"), photo = $("#aboutPhoto");
+  if (!lead) return;
+  lead.style.height = lead.style.fontSize = lead.style.overflow = lead.style.top = lead.style.position = "";
+  if (!photo || !$("#view-about").classList.contains("active") || innerWidth <= 1000) return;  // 좁은 화면은 위아래로 쌓이므로 그대로
+  const h = photo.getBoundingClientRect().height;
+  if (!h) return;
+  lead.style.height = h + "px";
+  lead.style.overflow = "hidden";
+  let lo = 10, hi = 16;
+  for (let k = 0; k < 12; k++) {                       // 이분 탐색으로 들어가는 가장 큰 글자 크기
+    const mid = (lo + hi) / 2;
+    lead.style.fontSize = mid + "px";
+    if (lead.scrollHeight <= h + 1) lo = mid; else hi = mid;
+  }
+  lead.style.fontSize = lo + "px";
+  if (lead.scrollHeight > h + 1) lead.style.overflow = "auto";   // 10px로도 넘치면 본문 칸만 스크롤
+  // 위 · 아래 끝을 사진과 정확히 맞춤
+  const dy = photo.getBoundingClientRect().top - lead.getBoundingClientRect().top;
+  if (Math.abs(dy) > 0.5) { lead.style.position = "relative"; lead.style.top = dy + "px"; }
+}
+addEventListener("resize", fitAboutLead);
+document.fonts?.ready.then(fitAboutLead);
+
 // ── 연락하기 카드 ─────────────────────────────────
 {
   const c = ABOUT.contact || {};
@@ -328,6 +353,7 @@ function switchView(v) {
   document.querySelectorAll(".view").forEach(s => s.classList.toggle("active", s.id === "view-" + v));
   window.scrollTo(0, 0);
   if (v === "map") setTimeout(() => map.invalidateSize(), 0);
+  if (v === "about") requestAnimationFrame(fitAboutLead);
 }
 document.querySelectorAll(".tab").forEach(t => t.onclick = () => switchView(t.dataset.view));
 if (["index", "about"].includes(location.hash.slice(1))) switchView(location.hash.slice(1));

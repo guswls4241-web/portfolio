@@ -689,7 +689,9 @@ const DATA = /*DATA:START*/{
         "nodesTitle": "",
         "nodes": [],
         "panelsLayout": "row32",
-        "panelsSize": "m"
+        "panelsSize": "m",
+        "featuredLayout": "row32",
+        "featuredSize": "m"
       },
       "related": [
         {
@@ -783,25 +785,31 @@ const DATA = /*DATA:START*/{
           "형식": "공모전 · 팀 작업"
         },
         "hero": [
-          "projects/jinhae/hero.jpg"
+          "projects/jinhae/hero.jpg",
+          "projects/jinhae/3-1-02-mx87vcby0.jpg",
+          "projects/jinhae/3-1-03-mx87vcdb1.jpg"
         ],
         "sections": [
           {
-            "layout": "auto",
+            "layout": "feature",
             "title": "Origin → Renovation",
             "text": "처음 1층 상업, 2층 주택이던 건물은 지금 모든 공간이 상업공간이 되었다. 1층과 2층의 용도를 다시 뚜렷하게 나눠 본래의 용도를 회복하고, 입면 요소를 바꿔 유동인구를 끌어들인다.",
             "images": [
-              "projects/jinhae/concept.jpg"
-            ]
+              "projects/jinhae/3-1-07-mx87xnwt3.jpg",
+              "projects/jinhae/3-1-06-mx87y1dg0.jpg",
+              "projects/jinhae/3-1-05-mx87y3ls0.jpg",
+              "projects/jinhae/3-1-04-mx87y72w0.jpg"
+            ],
+            "size": "m"
           },
           {
             "layout": "auto",
             "title": "Stay & Book Café",
             "text": "주거 용도는 유지하되 외부인이 진해의 분위기를 체감할 수 있는 스테이를 제안한다. 1층 카페는 책과 관련된 시설이 부족한 진해의 특성에 맞춰 북카페로 바꿔, 차분히 사색할 수 있게 한다.",
             "images": [
-              "projects/jinhae/interior.jpg",
-              "projects/jinhae/axon.jpg"
-            ]
+              "projects/jinhae/3-1-08-mx87z3da0.jpg"
+            ],
+            "size": "m"
           },
           {
             "layout": "auto",
@@ -809,13 +817,16 @@ const DATA = /*DATA:START*/{
             "text": "잘 보존된 비늘판붙임 입면을 유지·보수하고, 한 지붕 아래 건물을 둘로 나누는 중심 벽체를 강조한다. 나무와 콘크리트의 대조로 현대와 근대의 차이를 드러낸다.",
             "images": [
               "projects/jinhae/elevation.jpg"
-            ]
+            ],
+            "size": "m"
           }
         ],
         "panels": [
           "projects/jinhae/page-1.jpg",
           "projects/jinhae/page-2.jpg"
-        ]
+        ],
+        "panelsSize": "s",
+        "panelsLayout": "2"
       },
       "related": [
         {
