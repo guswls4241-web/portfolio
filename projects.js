@@ -541,7 +541,9 @@ const DATA = /*DATA:START*/{
         ],
         "nodesTitle": "",
         "featured": [],
-        "nodesText": ""
+        "nodesText": "",
+        "panelsSize": "l",
+        "panelsLayout": "3"
       },
       "related": [
         {

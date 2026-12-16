@@ -11,6 +11,9 @@ portfolio/
 # 관리자 페이지 저장 시 자동 백업
 .backup/
 
+# 목업 PPT · PNG (용량이 커서 깃헙에 올리지 않음)
+목업/
+
 # 시스템 파일
 Thumbs.db
 desktop.ini
