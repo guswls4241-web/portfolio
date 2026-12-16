@@ -7,7 +7,19 @@ const map = L.map("map", {
 });
 // 사용자 확대/축소 끔 (버튼·스크롤·더블클릭·핀치)
 ["dragging", "scrollWheelZoom", "doubleClickZoom", "touchZoom", "boxZoom", "keyboard"].forEach(h => map[h].disable());
-map.fitBounds(KOREA);
+// 첫 화면(전국 지도) 맞추기
+// 세로로 긴 화면(휴대폰 · 세운 태블릿)은 제목 아래부터 화면 끝까지 본토와 제주가 꽉 차게
+const LAND = [[33.15, 126.0], [38.62, 129.6]];
+const isTall = () => innerWidth <= 900 && innerHeight > innerWidth;
+function homeView() {
+  const tall = isTall();
+  map.options.zoomSnap = tall ? 0 : 0.25;
+  map.setMaxBounds(tall ? null : [[31.5, 122.5], [40, 133]]);
+  if (!tall) return [KOREA, {}];
+  const heroBottom = document.querySelector(".hero").getBoundingClientRect().bottom || 198;
+  return [LAND, { paddingTopLeft: [16, heroBottom - 14], paddingBottomRight: [16, 44] }];
+}
+map.fitBounds(...homeView());
 
 const STEP = 0.07;                          // 점 간격(위도 기준, 도)
 const BASE_ZOOM = map.getZoom();
@@ -165,7 +177,8 @@ function close() {
   panel.classList.remove("open");
   panel.setAttribute("aria-hidden", "true");
   document.querySelectorAll(".pin,.sub").forEach(e => e.classList.remove("on"));
-  fly(KOREA, { duration: 1.2 });
+  const [bounds, opts] = homeView();
+  fly(bounds, { ...opts, duration: 1.2 });
 }
 $("#panelClose").onclick = close;
 // 팝업이 열린 상태에서 지도 빈 곳을 누르면 닫고 전국 지도로 돌아감
@@ -309,6 +322,13 @@ function fitAboutLead() {
   if (Math.abs(dy) > 0.5) { lead.style.position = "relative"; lead.style.top = dy + "px"; }
 }
 addEventListener("resize", fitAboutLead);
+// 휴대폰을 돌리면 전국 지도를 새 화면 모양에 다시 맞춤 (팝업이 열려 있을 때는 그대로)
+matchMedia("(orientation: portrait)").addEventListener("change", () => setTimeout(() => {
+  if (panel.classList.contains("open") || !$("#view-map").classList.contains("active")) return;
+  map.invalidateSize({ pan: false });
+  const [bounds, opts] = homeView();
+  map.fitBounds(bounds, { ...opts, animate: false });
+}, 200));
 document.fonts?.ready.then(fitAboutLead);
 
 // ── 연락하기 카드 ─────────────────────────────────
